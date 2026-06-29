@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NeuroChat</title>
+    <meta
+      name="description"
+      content="A brain-friendly AI chat interface built for neurodivergent users."
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell" id="appShell">
+      <aside class="sidebar" aria-label="Chat preferences">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div>
+            <h1>NeuroChat</h1>
+            <p>A brain-friendly AI chat interface.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Response Shape</h2>
+          <div class="segmented" role="group" aria-label="Response display mode">
+            <button class="segment active" type="button" data-mode="flowing">Flowing</button>
+            <button class="segment" type="button" data-mode="bullets">Bullets</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Comfort Controls</h2>
+          <label class="switch-row">
+            <input id="dyslexiaToggle" type="checkbox">
+            <span>Dyslexia font</span>
+          </label>
+          <label class="switch-row">
+            <input id="focusToggle" type="checkbox">
+            <span>Focus mode</span>
+          </label>
+          <label class="switch-row">
+            <input id="contrastToggle" type="checkbox">
+            <span>High contrast</span>
+          </label>
+          <label class="switch-row">
+            <input id="thinkingToggle" type="checkbox" checked>
+            <span>Thinking steps</span>
+          </label>
+        </div>
+
+        <div class="panel compact">
+          <h2>Reading Pace</h2>
+          <label for="spacingRange">Cozy spacing</label>
+          <input id="spacingRange" type="range" min="0" max="2" step="1" value="1">
+        </div>
+      </aside>
+
+      <main class="chat-area">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Neurodivergent-first chat</p>
+            <h2>Ask in your words. Read in your rhythm.</h2>
+          </div>
+          <button class="icon-button" id="clearButton" type="button" aria-label="Clear chat" title="Clear chat">
+            <span aria-hidden="true">↺</span>
+          </button>
+        </header>
+
+        <section class="conversation" id="conversation" aria-live="polite">
+          <article class="message assistant-message">
+            <div class="message-meta">
+              <span class="tone calm"></span>
+              <span>Calm · ready</span>
+            </div>
+            <div class="tldr">
+              <strong>TL;DR</strong>
+              <span>NeuroChat breaks answers into gentle, labeled pieces you can skim or settle into.</span>
+            </div>
+            <div class="chunks">
+              <section class="chunk">
+                <h3>What I can do</h3>
+                <p>I can turn a messy question into a clear response with a plain summary, tone label, and readable chunks.</p>
+              </section>
+              <section class="chunk">
+                <h3>How to try it</h3>
+                <p>Type a question below, switch between flowing and bullet modes, and hover over a section to use the reading guide.</p>
+              </section>
+            </div>
+          </article>
+        </section>
+
+        <form class="composer" id="chatForm">
+          <div class="quick-prompts" aria-label="Quick prompts">
+            <button type="button" data-prompt="Make this easier to start: ">Easier start</button>
+            <button type="button" data-prompt="Explain this without jargon: ">No jargon</button>
+            <button type="button" data-prompt="Give me a gentle checklist for: ">Checklist</button>
+            <button type="button" data-prompt="Summarize this in tiny steps: ">Tiny steps</button>
+          </div>
+          <div class="input-row">
+            <label class="sr-only" for="promptInput">Message NeuroChat</label>
+            <textarea
+              id="promptInput"
+              rows="2"
+              placeholder="Ask about planning, studying, emails, feelings, chores, decisions..."
+              required
+            ></textarea>
+            <button class="send-button" type="submit">Send</button>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
